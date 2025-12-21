@@ -1,22 +1,7 @@
-/* Create an array named products which you will use to add all of your product object literals that you create in the next step. */
+// Products array to hold all product objects
 const products = [];
 
-/* Create 3 or more product objects using object literal notation 
-   Each product should include five properties
-   - name: name of product (string)
-   - price: price of product (number)
-   - quantity: quantity in cart should start at zero (number)
-   - productId: unique id for the product (number)
-   - image: picture of product (url string)
-*/
-
-/* Images provided in /images folder. All images from Unsplash.com
-   - cherry.jpg by Mae Mu
-   - orange.jpg by Mae Mu
-   - strawberry.jpg by Allec Gomes
-*/
-
-// Product 1: Cherry
+// Product objects with name, price, quantity, productId, and image
 const cherry = {
   name: 'Cherry',
   price: 2.50,
@@ -25,7 +10,6 @@ const cherry = {
   image: 'images/cherry.jpg'
 };
 
-// Product 2: Orange
 const orange = {
   name: 'Orange',
   price: 1.75,
@@ -34,7 +18,6 @@ const orange = {
   image: 'images/orange.jpg'
 };
 
-// Product 3: Strawberry
 const strawberry = {
   name: 'Strawberry',
   price: 3.00,
@@ -43,40 +26,30 @@ const strawberry = {
   image: 'images/strawberry.jpg'
 };
 
-// Add products to the products array
 products.push(cherry, orange, strawberry);
 
-/* Declare an empty array named cart to hold the items in the cart */
+// Cart array to hold items in the cart
 const cart = [];
 
-// Helper function to find a product by productId
+// Helper function to find product by productId
 function getProductById(productId) {
   return products.find(item => item.productId === productId);
 }
 
-/* Create a function named addProductToCart that takes in the product productId as an argument
-  - addProductToCart should get the correct product based on the productId
-  - addProductToCart should then increase the product's quantity
-  - if the product is not already in the cart, add it to the cart
-*/
+// Adds product to cart or increases quantity if already in cart
 function addProductToCart(productId) {
   const product = getProductById(productId);
   
   if (product) {
-    // Increase the product's quantity
     product.quantity += 1;
     
-    // If the product is not already in the cart, add it to the cart
     if (!cart.includes(product)) {
       cart.push(product);
     }
   }
 }
 
-/* Create a function named increaseQuantity that takes in the productId as an argument
-  - increaseQuantity should get the correct product based on the productId
-  - increaseQuantity should then increase the product's quantity
-*/
+// Increases product quantity in cart
 function increaseQuantity(productId) {
   const product = getProductById(productId);
   
@@ -85,18 +58,13 @@ function increaseQuantity(productId) {
   }
 }
 
-/* Create a function named decreaseQuantity that takes in the productId as an argument
-  - decreaseQuantity should get the correct product based on the productId
-  - decreaseQuantity should decrease the quantity of the product
-  - if the function decreases the quantity to 0, the product is removed from the cart
-*/
+// Decreases product quantity; removes from cart if quantity reaches 0
 function decreaseQuantity(productId) {
   const product = getProductById(productId);
   
   if (product && product.quantity > 0) {
     product.quantity -= 1;
     
-    // If quantity reaches 0, remove the product from the cart
     if (product.quantity === 0) {
       const index = cart.indexOf(product);
       if (index > -1) {
@@ -106,19 +74,12 @@ function decreaseQuantity(productId) {
   }
 }
 
-/* Create a function named removeProductFromCart that takes in the productId as an argument
-  - removeProductFromCart should get the correct product based on the productId
-  - removeProductFromCart should update the product quantity to 0
-  - removeProductFromCart should remove the product from the cart
-*/
+// Removes product from cart and resets quantity to 0
 function removeProductFromCart(productId) {
   const product = getProductById(productId);
   
   if (product) {
-    // Set quantity to 0
     product.quantity = 0;
-    
-    // Remove product from cart
     const index = cart.indexOf(product);
     if (index > -1) {
       cart.splice(index, 1);
@@ -126,11 +87,7 @@ function removeProductFromCart(productId) {
   }
 }
 
-/* Create a function named cartTotal that has no parameters
-  - cartTotal should iterate through the cart to get the total cost of all products
-  - cartTotal should return the total cost of the products in the cart
-  Hint: price and quantity can be used to determine total cost
-*/
+// Calculates and returns total cost of all products in cart
 function cartTotal() {
   let total = 0;
   
@@ -141,42 +98,26 @@ function cartTotal() {
   return total;
 }
 
-/* Create a function called emptyCart that empties the products from the cart */
+// Empties cart and resets all product quantities and totalPaid
 function emptyCart() {
-  // Reset all product quantities to 0
   cart.forEach(product => {
     product.quantity = 0;
   });
   
-  // Clear the cart array
   cart.length = 0;
-  
-  // Reset totalPaid when cart is emptied
   totalPaid = 0;
 }
 
-/* Create a function named pay that takes in an amount as an argument
-  - amount is the money paid by customer
-  - pay will return a negative number if there is a remaining balance
-  - pay will return a positive number if money should be returned to customer
-  Hint: cartTotal function gives us cost of all the products in the cart  
-*/
-
-// Global variable to track total amount paid (remaining balance)
+// Global variable to track total amount paid
 let totalPaid = 0;
 
+// Processes payment: returns positive number for change, negative for remaining balance
 function pay(amount) {
-  // Add the new amount to the total paid
   totalPaid += amount;
-  
-  // Calculate the cart total
   const total = cartTotal();
-  
-  // Calculate the difference
-  // Positive number = change to return, negative number = remaining balance
   const difference = totalPaid - total;
   
-  // Reset totalPaid when payment is complete (for next transaction)
+  // Reset totalPaid when payment is complete
   if (difference >= 0) {
     totalPaid = 0;
   }
