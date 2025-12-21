@@ -162,7 +162,7 @@ function emptyCart() {
   Hint: cartTotal function gives us cost of all the products in the cart  
 */
 
-// Global variable to track total amount paid
+// Global variable to track total amount paid (remaining balance)
 let totalPaid = 0;
 
 function pay(amount) {
@@ -173,14 +173,14 @@ function pay(amount) {
   const total = cartTotal();
   
   // Calculate the difference
+  // Positive number = change to return, negative number = remaining balance
   const difference = totalPaid - total;
   
-  // If payment is complete (positive or zero), reset totalPaid for next transaction
+  // Reset totalPaid when payment is complete (for next transaction)
   if (difference >= 0) {
     totalPaid = 0;
   }
   
-  // Return positive number if change is due, negative if balance remains
   return difference;
 }
 
